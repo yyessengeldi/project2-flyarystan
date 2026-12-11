@@ -1,0 +1,19 @@
+column,meaning,type,unit,allowed_range,missing_value_code
+flight_id,"Unique flight code (synthetic, FS1000+)",text,-,unique,none
+flight_date,Scheduled departure date,date,YYYY-MM-DD,2026-06-01..2026-08-31,none
+aircraft_id,"Aircraft tail code (synthetic, 12 aircraft)",categorical,-,AY-01..AY-12,none
+rotation_leg,Order of the flight in the aircraft's day (1 = first),integer,count,1..6,none
+origin,Departure airport (IATA),categorical,-,"ALA,NQZ,SCO,CIT,KGF,URA,GUW,AKX",none
+destination,Arrival airport (IATA),categorical,-,same list,none
+distance_km,Approximate great-circle distance (+-15 km noise),integer,km,500..2100,none
+sched_dep_time,Scheduled departure time,time,HH:MM (local),05:30..23:59,none
+sched_turnaround_min,Scheduled minutes on the ground before this flight (airline minimum 30),integer,minutes,30..60,NaN (leg 1 = not applicable; invalid or missing on legs 2+)
+prev_arrival_delay_min,Arrival delay of the previous flight of the same aircraft,float,minutes,0..300,NaN on leg 1 (no previous flight)
+dep_delay_min,Departure delay = TARGET for H0-A and H0-C,float,minutes,0..600,none (impossible values removed)
+arr_delay_min,Arrival delay,float,minutes,0..600,"NaN (raw ""NA"")"
+delay_cause,Main cause of own delay,categorical,-,"none, weather, atc/airport, technical, crew, ground handling, late inbound aircraft","""none"" = no delay cause"
+passengers,Passengers on board (synthetic),integer,people,120..180,none
+dep_hour,Derived: hour of sched_dep_time,integer,hour,5..23,none
+time_of_day,"Derived: morning 05-10:59, midday 11-16:59, evening 17-24",categorical,-,morning/midday/evening,none
+late_dep,Derived TARGET for H0-B: 1 if dep_delay_min > 15,integer,0/1,"0,1",none
+prev_late,Derived: 1 if previous flight arrived > 15 min late,float,0/1,"0,1",NaN on leg 1

@@ -1,0 +1,65 @@
+{
+ "results": {
+  "A": {
+   "n1": 781,
+   "n2": 2565,
+   "mean1": 10.546991037131884,
+   "mean2": 4.4480701754385965,
+   "diff": 6.098920861693287,
+   "ci95": [
+    4.670696152769828,
+    7.527145570616746
+   ],
+   "t": 8.369750792176971,
+   "p": 1.8994969707442933e-16,
+   "mannwhitney_p": 7.112018172652119e-41
+  },
+  "B": {
+   "late_share_prev_on_time": 0.10376871450696953,
+   "late_share_prev_late": 0.7987012987012987,
+   "chi2": 1363.5224855381784,
+   "p": 1.7747830482953328e-298,
+   "n": 4336,
+   "counts": [
+    [
+     3472,
+     402
+    ],
+    [
+     93,
+     369
+    ]
+   ]
+  },
+  "C": {
+   "n1": 106,
+   "n2": 152,
+   "mean1": 42.15283018867925,
+   "mean2": 29.605263157894736,
+   "diff": 12.547567030784517,
+   "ci95": [
+    5.059663983261892,
+    20.035470078307142
+   ],
+   "t": 3.284395006753504,
+   "p": 0.0011921231021845503,
+   "mannwhitney_p": 1.0489649821628987e-06
+  }
+ },
+ "decision": {
+  "A": "H0 rejected",
+  "B": "H0 rejected",
+  "C": "H0 rejected"
+ },
+ "cleaning_log": {
+  "exact duplicate rows removed": 81,
+  "dates in DD/MM/YYYY converted": 272,
+  "airport names harmonised": 116,
+  "delay values converted hours->min": 162,
+  "rows dropped: dep_delay > 600 min (impossible 9999)": 8,
+  "turnaround < 30 min set to missing": 67,
+  "turnaround missing on legs 2+ (kept, not imputed)": 192,
+  "dep_delay > 120 min (kept, real events)": 15
+ },
+ "n_clean": 5436
+}
